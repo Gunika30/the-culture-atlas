@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the people, places, traditions and cultures that make our world extraordinary. Discover countries and stories with The Culture Atlas.">
+  <meta name="theme-color" content="#faf6ef">
+  <title>The Culture Atlas — A World of Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf6ef;
+      --paper: #fffdf9;
+      --blush: #eed5dc;
+      --sage: #ccdcc4;
+      --olive: #667d65;
+      --deep: #354c3b;
+      --ink: #443c38;
+      --muted: #827970;
+      --line: #e7dfd5;
+      --shadow: 0 16px 45px rgba(66, 57, 49, .09);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .wrap { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+
+    .announcement {
+      background: var(--deep);
+      color: #fffaf4;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 246, 239, .93);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(231, 223, 213, .8);
+    }
+    .nav {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--deep);
+      letter-spacing: -.8px;
+      white-space: nowrap;
+    }
+    .brand span { color: #bd8e89; }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a {
+      font-size: 12px;
+      color: #615950;
+      font-weight: 600;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--olive); }
+    .nav-cta, .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 999px;
+      background: var(--olive);
+      color: white;
+      padding: 12px 19px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      cursor: pointer;
+      transition: transform .2s, background .2s;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-2px); background: var(--deep); }
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--deep);
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .hero { padding: 62px 0 54px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 54px;
+      align-items: center;
+    }
+    .eyebrow {
+      color: var(--olive);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      font-family: var(--serif);
+      color: var(--deep);
+      font-size: clamp(48px, 6.5vw, 78px);
+      line-height: 1.04;
+      letter-spacing: -2.5px;
+      font-weight: 600;
+      margin: 17px 0 20px;
+    }
+    h1 em { color: #bd8e89; font-weight: 500; }
+    .hero-copy {
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; align-items: center; gap: 19px; flex-wrap: wrap; }
+    .text-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--deep);
+      border-bottom: 1px solid var(--sage);
+      padding-bottom: 4px;
+    }
+    .hero-art { position: relative; min-height: 480px; }
+    .hero-main {
+      position: absolute;
+      width: 76%;
+      height: 420px;
+      right: 0;
+      top: 0;
+      border-radius: 48% 48% 15px 15px;
+      box-shadow: var(--shadow);
+    }
+    .hero-small {
+      position: absolute;
+      width: 42%;
+      height: 205px;
+      left: 0;
+      bottom: 7px;
+      border: 8px solid var(--cream);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .hero-note {
+      position: absolute;
+      right: 1%;
+      bottom: 13px;
+      background: var(--paper);
+      border-radius: 12px;
+      padding: 13px 17px;
+      box-shadow: var(--shadow);
+      font-family: var(--serif);
+      color: var(--deep);
+      font-size: 17px;
+      transform: rotate(-3deg);
+    }
+    .hero-note small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 8px;
+      letter-spacing: .13em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    section { padding: 68px 0; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 27px;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      color: var(--deep);
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.15;
+      margin: 8px 0 0;
+      font-weight: 600;
+      letter-spacing: -.8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 12px;
+      max-width: 360px;
+      margin: 0;
+    }
+    .search-band {
+      background: #eee7dd;
+      padding: 31px 0;
+      border-top: 1px solid #e8dfd4;
+      border-bottom: 1px solid #e8dfd4;
+    }
+    .search-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+    .search-inner h2 {
+      font-family: var(--serif);
+      color: var(--deep);
+      font-size: 27px;
+      margin: 0;
+    }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--paper);
+      border: 1px solid #e3d9ce;
+      border-radius: 999px;
+      padding: 6px 7px 6px 18px;
+      width: min(480px, 100%);
+      box-shadow: 0 5px 20px rgba(66,57,49,.04);
+    }
+    .search-box input {
+      min-width: 0;
+      flex: 1;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 9px 5px;
+      font-size: 12px;
+    }
+    .search-box button {
+      border: 0;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      background: var(--olive);
+      color: white;
+      cursor: pointer;
+    }
+
+    .continent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+    .continent-card {
+      position: relative;
+      min-height: 225px;
+      overflow: hidden;
+      border-radius: 13px;
+      color: white;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+    .continent-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(23,31,25,.72), rgba(23,31,25,.03) 75%);
+      z-index: -1;
+    }
+    .continent-card img { position: absolute; inset: 0; height: 100%; z-index: -2; transition: transform .5s; }
+    .continent-card:hover img { transform: scale(1.05); }
+    .continent-info { position: absolute; left: 19px; bottom: 17px; }
+    .continent-info h3 { font-family: var(--serif); font-size: 27px; margin: 0 0 2px; }
+    .continent-info span { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; opacity: .9; }
+
+    .map-section { background: #eaece4; }
+    .map-panel {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: center;
+      gap: 35px;
+      background: #f7f7f1;
+      border: 1px solid #e1e5d9;
+      border-radius: 18px;
+      padding: 30px;
+      overflow: hidden;
+    }
+    .map-panel h2 {
+      font-family: var(--serif);
+      color: var(--deep);
+      font-size: 37px;
+      line-height: 1.15;
+      margin: 10px 0 13px;
+    }
+    .map-panel p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .map-art {
+      min-height: 260px;
+      border-radius: 13px;
+      background:
+        linear-gradient(rgba(230,235,222,.12), rgba(230,235,222,.12)),
+        url("https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=85") center/cover;
+      position: relative;
+    }
+    .map-label {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      background: rgba(255,253,249,.94);
+      color: var(--deep);
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .feature-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; }
+    .feature-large, .feature-small {
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 8px 30px rgba(66,57,49,.05);
+    }
+    .feature-large img { height: 310px; }
+    .feature-small img { height: 145px; }
+    .feature-content { padding: 19px 21px 22px; }
+    .feature-content h3 {
+      font-family: var(--serif);
+      color: var(--deep);
+      font-size: 25px;
+      margin: 7px 0;
+    }
+    .feature-content p { color: var(--muted); font-size: 12px; margin: 0; }
+    .feature-stack { display: grid; gap: 20px; }
+    .feature-small { display: grid; grid-template-columns: 42% 58%; }
+    .feature-small img { height: 100%; min-height: 160px; }
+    .feature-small .feature-content { align-self: center; padding: 14px 16px; }
+    .feature-small h3 { font-size: 20px; }
+
+    .topic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .topic-card { background: var(--paper); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(66,57,49,.045); transition: transform .2s; }
+    .topic-card:hover { transform: translateY(-4px); }
+    .topic-card img { height: 150px; }
+    .topic-card div { padding: 13px 15px 16px; }
+    .topic-card h3 { font-family: var(--serif); color: var(--deep); font-size: 18px; margin: 0 0 4px; }
+    .topic-card p { color: var(--muted); font-size: 10px; margin: 0; }
+
+    .fact-band {
+      background: #ead8d3;
+      border-radius: 18px;
+      padding: 37px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 25px;
+      align-items: center;
+    }
+    .fact-band h2 { font-family: var(--serif); color: #684f4c; font-size: 32px; margin: 8px 0; }
+    .fact-band p { color: #79635e; font-size: 13px; max-width: 600px; margin: 0; }
+    .fact-mark { font-family: var(--serif); font-size: 75px; color: rgba(104,79,76,.22); line-height: 1; }
+
+    .journal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .journal-card { background: var(--paper); border-radius: 12px; overflow: hidden; }
+    .journal-card img { height: 190px; }
+    .journal-card div { padding: 16px; }
+    .journal-card h3 { font-family: var(--serif); font-size: 20px; color: var(--deep); margin: 7px 0; }
+    .journal-card p { color: var(--muted); font-size: 11px; margin: 0; }
+    .tag { color: var(--olive); font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
+    footer { background: #34483a; color: #f8f4ed; padding: 48px 0 22px; }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 30px; padding-bottom: 35px; }
+    .footer-brand { font-family: var(--serif); font-size: 26px; margin-bottom: 10px; }
+    .footer-top p { color: #d0d5c9; font-size: 11px; max-width: 260px; }
+    .footer-col h4 { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; margin: 5px 0 13px; color: #d9c5bc; }
+    .footer-col a { display: block; color: #e2e5dc; font-size: 11px; margin: 8px 0; }
+    .footer-col a:hover { color: white; text-decoration: underline; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.16); padding-top: 17px; color: #c6d0c3; font-size: 10px; display: flex; justify-content: space-between; gap: 15px; }
+
+    .notice {
+      display: none;
+      margin: 12px 0 0;
+      color: var(--deep);
+      font-size: 11px;
+      text-align: right;
+    }
+
+    @media (max-width: 850px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 11px; }
+      .hero-grid { gap: 25px; }
+      .hero-art { min-height: 400px; }
+      .hero-main { height: 350px; }
+      .continent-grid { grid-template-columns: repeat(2, 1fr); }
+      .topic-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1.4fr 1fr 1fr; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 30px, 520px); }
+      .announcement { font-size: 9px; }
+      .nav { min-height: 67px; }
+      .brand { font-size: 22px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 66px;
+        left: 0;
+        right: 0;
+        background: var(--cream);
+        border-bottom: 1px solid var(--line);
+        padding: 17px 22px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .nav-cta { width: 100%; }
+      .hero { padding: 45px 0 28px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 18px; }
+      h1 { font-size: 53px; }
+      .hero-copy { font-size: 13px; }
+      .hero-art { min-height: 330px; }
+      .hero-main { height: 300px; width: 78%; }
+      .hero-small { height: 145px; width: 43%; }
+      .hero-note { font-size: 14px; }
+      section { padding: 48px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .search-inner { flex-direction: column; align-items: stretch; }
+      .search-inner h2 { font-size: 24px; }
+      .continent-grid { gap: 11px; }
+      .continent-card { min-height: 175px; }
+      .continent-info h3 { font-size: 22px; }
+      .map-panel { grid-template-columns: 1fr; padding: 20px; }
+      .map-panel h2 { font-size: 31px; }
+      .map-art { min-height: 190px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature-large img { height: 220px; }
+      .feature-small img { min-height: 140px; }
+      .topic-grid { gap: 11px; }
+      .topic-card img { height: 120px; }
+      .fact-band { grid-template-columns: 1fr; padding: 25px; }
+      .fact-band h2 { font-size: 27px; }
+      .fact-mark { display: none; }
+      .journal-grid { grid-template-columns: 1fr; }
+      .journal-card img { height: 210px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-intro { grid-column: 1 / -1; }
+      .copyright { flex-direction: column; }
+    }
+  
+    .welcome {position:fixed;inset:0;z-index:100;background:#faf6ef;display:grid;place-items:center;text-align:center;padding:24px;transition:opacity .6s;}
+    .welcome[hidden]{display:none}.welcome h1{font:600 clamp(38px,7vw,76px) var(--serif);margin:12px 0;color:var(--deep)}.welcome p{color:var(--muted)}.welcome .globe{font-size:76px;animation:float 4s ease-in-out infinite}.welcome button{cursor:pointer;border:0;margin:6px}.sound{position:fixed;bottom:16px;right:16px;z-index:40;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:20px;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:12px}.sound button{border:0;background:var(--sage);border-radius:12px;padding:8px;cursor:pointer}.sound input{width:70px}.continent-card:nth-child(3n+1){background:#f5e8b8}.continent-card:nth-child(3n+2){background:#e1d9ee}.continent-card:nth-child(3n){background:#d6e5ef}.reveal-ready{opacity:0;transform:translateY(16px);transition:opacity .65s,transform .65s}.reveal-ready.visible{opacity:1;transform:none} @keyframes float{50%{transform:translateY(-9px)}} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal-ready{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+  <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-label="Welcome to The Culture Atlas"><div><div class="globe" aria-hidden="true">🌍</div><div class="eyebrow">195 countries · countless stories</div><h1>The Culture Atlas</h1><p>Beyond borders, within cultures.</p><button class="button" id="begin">Begin your journey</button><button class="button" id="beginMusic">Begin with music ♫</button></div></div>
+  <div class="sound" aria-label="Background music"><button id="soundToggle" aria-pressed="false">♫ Play</button><label for="volume">Volume</label><input id="volume" type="range" min="0" max="100" value="30"></div>
+  <div class="announcement">A world of cultures, stories & discoveries · Welcome to The Culture Atlas</div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="The Culture Atlas home">the culture atlas<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#countries">Countries</a>
+        <a href="#cultures">Cultures</a>
+        <a href="#discover">Discover</a>
+        <a href="#journal">Journal</a>
+        <a class="nav-cta" href="#countries">Explore the world ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">A little curiosity goes a long way</div>
+          <h1>Beyond borders, <em>within cultures.</em></h1>
+          <p class="hero-copy">From everyday traditions to extraordinary places, discover the people, cultures and histories that make our world wonderfully diverse.</p>
+          <div class="hero-actions">
+            <a class="button" href="#countries">Explore countries&nbsp; ↗</a>
+            <a class="text-link" href="#cultures">Find your next discovery</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Travel and culture photography collage">
+          <img class="hero-main" src="https://images.unsplash.com/photo-1493977860194-7c9a7e6f7f7a?auto=format&fit=crop&w=1000&q=85" alt="Traditional street in Kyoto, Japan">
+          <img class="hero-small" src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=600&q=85" alt="Colourful coastal village in Italy">
+          <div class="hero-note"><small>Explore something new</small>Somewhere out there ↗</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="search-band" id="search">
+      <div class="wrap search-inner">
+        <h2>Where shall we wander?</h2>
+        <form class="search-box" id="countrySearch">
+          <input id="searchInput" type="search" placeholder="Search a country, culture or place..." aria-label="Search a country, culture or place">
+          <button type="submit" aria-label="Search">⌕</button>
+        </form>
+      </div>
+      <div class="wrap"><p class="notice" id="searchNotice" role="status"></p></div>
+    </div>
+
+    <section id="countries">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">The world, at your fingertips</div><h2>Explore by continent</h2></div>
+          <p>Six regions. Hundreds of cultures. Start wherever your curiosity takes you.</p>
+        </div>
+        <div class="continent-grid">
+          <a class="continent-card" href="#country-directory" data-search="Asia">
+            <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=800&q=85" alt="Traditional architecture in Asia">
+            <div class="continent-info"><h3>Asia</h3><span>48 country profiles ↗</span></div>
+          </a>
+          <a class="continent-card" href="#country-directory" data-search="Europe">
+            <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=85" alt="Paris cityscape">
+            <div class="continent-info"><h3>Europe</h3><span>44 country profiles ↗</span></div>
+          </a>
+          <a class="continent-card" href="#country-directory" data-search="Africa">
+            <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=85" alt="African landscape and wildlife">
+            <div class="continent-info"><h3>Africa</h3><span>54 country profiles ↗</span></div>
+          </a>
+          <a class="continent-card" href="#country-directory" data-search="North America">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=85" alt="New York city skyline">
+            <div class="continent-info"><h3>North America</h3><span>23 country profiles ↗</span></div>
+          </a>
+          <a class="continent-card" href="#country-directory" data-search="South America">
+            <img src="https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?auto=format&fit=crop&w=800&q=85" alt="Colourful South American city">
+            <div class="continent-info"><h3>South America</h3><span>12 country profiles ↗</span></div>
+          </a>
+          <a class="continent-card" href="#country-directory" data-search="Oceania">
+            <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=800&q=85" alt="Sydney harbour in Australia">
+            <div class="continent-info"><h3>Oceania</h3><span>14 country profiles ↗</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section" id="discover">
+      <div class="wrap">
+        <div class="map-panel">
+          <div>
+            <div class="eyebrow">Your journey starts here</div>
+            <h2>One planet.<br>So many perspectives.</h2>
+            <p>Explore the world region by region and discover the stories behind its countries, communities and traditions.</p>
+            <a class="button" href="#country-directory">Discover the atlas&nbsp; ↗</a>
+          </div>
+          <div class="map-art" role="img" aria-label="Map-inspired world exploration image">
+            <div class="map-label">195 country profiles · coming together</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cultures">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">A closer look at the world</div><h2>Stories worth discovering</h2></div>
+          <p>Every place has its own rhythm, flavour and way of seeing the world.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-large">
+            <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1000&q=85" alt="Historic London architecture">
+            <div class="feature-content"><span class="tag">Places & perspectives</span><h3>Beyond the postcard</h3><p>Look closer at the places we think we know — and the stories that make them unique.</p></div>
+          </article>
+          <div class="feature-stack">
+            <article class="feature-small">
+              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=85" alt="A table of colourful food">
+              <div class="feature-content"><span class="tag">Food & cuisine</span><h3>A taste of somewhere new</h3><p>Food is a delicious way into culture.</p></div>
+            </article>
+            <article class="feature-small">
+              <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=600&q=85" alt="Colourful cultural celebration">
+              <div class="feature-content"><span class="tag">Traditions</span><h3>Celebrations that connect us</h3><p>Discover festivals and meaningful customs.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Follow your curiosity</div><h2>Explore the many sides of culture</h2></div>
+          <p>From the things we make to the ways we celebrate, there is always more to learn.</p>
+        </div>
+        <div class="topic-grid">
+          <a class="topic-card" href="#journal"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=600&q=85" alt="Traditional cuisine"><div><h3>Food & cuisine</h3><p>Flavours, recipes and food stories</p></div></a>
+          <a class="topic-card" href="#journal"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=85" alt="Fashion and clothing"><div><h3>Fashion & textiles</h3><p>Clothing, craft and identity</p></div></a>
+          <a class="topic-card" href="#journal"><img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&fit=crop&w=600&q=85" alt="Art in a gallery"><div><h3>Art & heritage</h3><p>Creative traditions through time</p></div></a>
+          <a class="topic-card" href="#journal"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=600&q=85" alt="Musician performing"><div><h3>Music & dance</h3><p>Sounds and movement around us</p></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="fact-band">
+          <div><div class="eyebrow">A little perspective</div><h2>Curiosity has no borders.</h2><p>There are countless ways to speak, celebrate, create, cook and connect. The Culture Atlas is here to help you explore them with an open mind.</p></div>
+          <div class="fact-mark" aria-hidden="true">✳</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journal">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Notes from around the world</div><h2>The Atlas Journal</h2></div>
+          <p>Thoughtful reads, cultural explainers and little discoveries from across the globe.</p>
+        </div>
+        <div class="journal-grid">
+          <article class="journal-card"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=700&q=85" alt="Mountain landscape"><div><span class="tag">Geography</span><h3>How landscapes shape the way we live</h3><p>A look at the connections between environment, community and everyday life.</p></div></article>
+          <article class="journal-card"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=85" alt="Restaurant dining table"><div><span class="tag">Food stories</span><h3>More than a meal: food and belonging</h3><p>How recipes and shared tables carry memories across generations.</p></div></article>
+          <article class="journal-card"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=700&q=85" alt="Friends sharing a meal"><div><span class="tag">People & culture</span><h3>The many ways we come together</h3><p>Discover the traditions that make gatherings meaningful.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="country-directory">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">The atlas is growing</div><h2>Start with a country</h2></div>
+          <p>Our country directory and interactive map will bring all 195 country profiles together.</p>
+        </div>
+        <div class="topic-grid" id="sampleCountries">
+          <a class="topic-card" href="#search" data-country="India"><img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=600&q=85" alt="Taj Mahal in India"><div><h3>India 🇮🇳</h3><p>South Asia</p></div></a>
+          <a class="topic-card" href="#search" data-country="Japan"><img src="https://images.unsplash.com/photo-1493977860194-7c9a7e6f7f7a?auto=format&fit=crop&w=600&q=85" alt="Japan street"><div><h3>Japan 🇯🇵</h3><p>East Asia</p></div></a>
+          <a class="topic-card" href="#search" data-country="Italy"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=600&q=85" alt="Italian coastal village"><div><h3>Italy 🇮🇹</h3><p>Southern Europe</p></div></a>
+          <a class="topic-card" href="#search" data-country="Morocco"><img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?auto=format&fit=crop&w=600&q=85" alt="Moroccan architecture"><div><h3>Morocco 🇲🇦</h3><p>North Africa</p></div></a>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin:17px 0 0">Homepage preview: the full searchable 195-country directory and individual encyclopedia profiles will be added in the next build phase.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-intro"><div class="footer-brand">the culture atlas.</div><p>A digital journey through the people, places, traditions and stories that make our world extraordinary.</p></div>
+        <div class="footer-col"><h4>Explore</h4><a href="#countries">Countries</a><a href="#discover">World map</a><a href="#cultures">Cultures</a><a href="#journal">Journal</a></div>
+        <div class="footer-col"><h4>Discover</h4><a href="#cultures">Food & cuisine</a><a href="#cultures">Fashion</a><a href="#cultures">Art & heritage</a><a href="#cultures">Music & dance</a></div>
+        <div class="footer-col"><h4>The project</h4><a href="#home">About the Atlas</a><a href="#home">Contact</a><a href="#home">Sources & credits</a><a href="#home">Privacy</a></div>
+      </div>
+      <div class="copyright"><span>© 2026 The Culture Atlas. Made for the curious.</span><span>One world. Countless stories.</span></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    const searchForm = document.getElementById("countrySearch");
+    const searchInput = document.getElementById("searchInput");
+    const searchNotice = document.getElementById("searchNotice");
+
+    searchForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const query = searchInput.value.trim().toLowerCase();
+      if (!query) {
+        searchNotice.style.display = "block";
+        searchNotice.textContent = "Type a country, culture or place to begin exploring.";
+        return;
+      }
+      const cards = [...document.querySelectorAll("[data-country]")];
+      const match = cards.find(card => card.dataset.country.toLowerCase().includes(query));
+      searchNotice.style.display = "block";
+      if (match) {
+        searchNotice.textContent = "Showing our homepage preview for " + match.dataset.country + ". The full country directory is coming in the next build phase.";
+        match.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        searchNotice.textContent = "The full 195-country search directory will be connected in the next build phase. Try India, Japan, Italy or Morocco in this preview.";
+      }
+    });
+
+    document.querySelectorAll(".continent-card").forEach(card => {
+      card.addEventListener("click", () => {
+        searchNotice.style.display = "block";
+        searchNotice.textContent = "Explore " + card.dataset.search + " — the complete country directory is coming in the next build phase.";
+      });
+    });
+  </script>
+
+  <script>
+  (()=>{let ctx, master, timer, playing=false, step=0;const toggle=document.getElementById('soundToggle'), volume=document.getElementById('volume');const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,69]];function note(m,t){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.12);g.gain.exponentialRampToValueAtTime(.001,t+2.5);o.connect(g);g.connect(master);o.start(t);o.stop(t+2.6)}function tick(){const chord=chords[Math.floor(step/8)%4];note(chord[step%4]+(step%8>=4?12:0),ctx.currentTime+.03);step++}async function start(){try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.connect(ctx.destination)}await ctx.resume();master.gain.value=Number(volume.value)/100*.4;playing=true;tick();timer=setInterval(tick,650);toggle.textContent='♫ Pause';toggle.setAttribute('aria-pressed','true')}catch(e){toggle.textContent='Audio unavailable'}}function stop(){clearInterval(timer);playing=false;if(master)master.gain.value=0;toggle.textContent='♫ Play';toggle.setAttribute('aria-pressed','false')}toggle.onclick=()=>playing?stop():start();volume.oninput=()=>{if(master&&playing)master.gain.value=Number(volume.value)/100*.4};function enter(music){document.getElementById('welcome').hidden=true;if(music)start();document.querySelector('.brand').focus()}document.getElementById('begin').onclick=()=>enter(false);document.getElementById('beginMusic').onclick=()=>enter(true);document.getElementById('begin').focus();if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('main section:not(.hero)').forEach(el=>{el.classList.add('reveal-ready');observer.observe(el)})}})();
+  </script>
+</body>
+</html>
